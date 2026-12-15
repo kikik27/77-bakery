@@ -1,26 +1,38 @@
-import { BAKERY_INFO, buildWaLink } from '../data/bakery';
+import { BAKERY_INFO, HERO_PILLS, buildWaLink } from '../data/bakery';
+import { CheckBadgeIcon } from './BakeryIcons';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function HeroSection() {
   return (
     <header className="hero" id="atas">
+      <div className="hero-waves" aria-hidden="true" />
       <div className="wrap hero-in">
-        <div>
-          <div className="pills" aria-label="Keunggulan utama 77 Bakery">
-            <span className="pill p1">Fresh tiap pagi</span>
-            <span className="pill p2">Bisa COD</span>
-            <span className="pill p3">Mulai 5 ribu aja</span>
+        <div className="hero-copy">
+          <div className="hero-pills" aria-label="Keunggulan utama 77 Bakery">
+            {HERO_PILLS.map((pill) => (
+              <div key={pill.id} className={`hero-pill ${pill.variant}`}>
+                <img
+                  src={pill.thumb}
+                  alt={pill.alt}
+                  width={42}
+                  height={42}
+                  decoding="async"
+                />
+                <span>{pill.label}</span>
+              </div>
+            ))}
           </div>
+
           <h1>
             NGEROTI
             <br />
-            <span className="alt">DULU,</span>
-            <br />
-            YUK!
+            <span className="alt">DULU,</span> YUK!
           </h1>
+
           <p className="lead">
-            Roti rumahan dari Rambipuji, Kabupaten Jember. Dipanggang sesuai pesanan, ready tiap pagi, tinggal chat WhatsApp terus tunggu rotinya datang.
+            Bakery rumahan dari <strong>Rambipuji, Kabupaten Jember</strong>. Roti dipanggang sesuai pesanan, ready tiap pagi, bisa ambil di tempat atau COD.
           </p>
+
           <div className="hero-cta">
             <a
               className="btn"
@@ -31,24 +43,28 @@ export function HeroSection() {
               <WhatsAppIcon />
               Pesan Sekarang
             </a>
-            <span className="hero-note">
-              Pre-order hari ini,
-              <br />
-              ready besok pagi
+            <a className="btn-ghost" href="#menu">
+              Lihat 7 Menu Asli
+            </a>
+          </div>
+
+          <div className="hero-trust" aria-label="Ringkasan layanan">
+            <span>
+              <CheckBadgeIcon /> Pre-order hari ini, ready besok pagi
+            </span>
+            <span>
+              <CheckBadgeIcon /> Terima pesanan acara hingga 180+ pcs
             </span>
           </div>
         </div>
+
         <div className="hero-visual">
-          <img
-            className="sticker st-donat"
-            src={BAKERY_INFO.stickerDonat}
-            alt=""
-            aria-hidden="true"
-            width={150}
-            height={150}
-            decoding="async"
-          />
-          <div className="hero-photo">
+          <a className="hero-starburst" href="#menu" aria-label="Lihat menu mulai 5 ribu">
+            <span>Mulai</span>
+            <strong>Rp5.000</strong>
+          </a>
+
+          <div className="hero-photo-frame">
             <img
               src={BAKERY_INFO.heroPhoto}
               alt={BAKERY_INFO.heroPhotoAlt}
@@ -57,17 +73,30 @@ export function HeroSection() {
               fetchPriority="high"
               decoding="async"
             />
+            <div className="hero-photo-chip">
+              <strong>Roti O Kopi</strong>
+              <span>Fresh dari loyang</span>
+            </div>
           </div>
-          <img
-            className="sticker st-abon"
-            src={BAKERY_INFO.stickerAbon}
-            alt=""
-            aria-hidden="true"
-            width={132}
-            height={132}
-            decoding="async"
-          />
-          <span className="price-tag">Roti O cuma Rp5.000</span>
+
+          <div className="hero-mini hm-top" aria-hidden="true">
+            <img
+              src="/assets/bolen-coklat-box.jpg"
+              alt=""
+              width={136}
+              height={136}
+              decoding="async"
+            />
+          </div>
+          <div className="hero-mini hm-bottom" aria-hidden="true">
+            <img
+              src="/assets/roti-pizza-sosis.jpg"
+              alt=""
+              width={126}
+              height={126}
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
     </header>

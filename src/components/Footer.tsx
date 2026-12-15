@@ -1,59 +1,84 @@
-import { BAKERY_INFO } from '../data/bakery';
+import { BAKERY_INFO, buildWaLink } from '../data/bakery';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Footer() {
   return (
     <footer className="site">
+      <div className="footer-confetti" aria-hidden="true" />
       <div className="wrap foot-grid">
-        <div>
+        <div className="foot-brand">
           <div className="foot-logo">
             <img
               src={BAKERY_INFO.logo}
               alt="Logo 77 Bakery"
-              width={92}
-              height={92}
+              width={78}
+              height={78}
               loading="lazy"
               decoding="async"
             />
-            <b>{BAKERY_INFO.name}</b>
+            <div>
+              <b>{BAKERY_INFO.name}</b>
+              <small>{BAKERY_INFO.district}</small>
+            </div>
           </div>
           <p>
-            Bakery rumahan dari Kecamatan Rambipuji, Kabupaten Jember. Dipanggang sesuai pesanan, ready tiap pagi, bisa COD.
+            Bakery rumahan dari Kecamatan Rambipuji, Kabupaten Jember. Dipanggang sesuai pesanan, ready tiap pagi, bisa ambil di tempat atau COD.
           </p>
+          <a
+            className="foot-wa-pill"
+            href={buildWaLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon />
+            WhatsApp {BAKERY_INFO.whatsappDisplay}
+          </a>
         </div>
+
         <div>
-          <h4>Menu</h4>
+          <h4>Menu Favorit</h4>
           <ul>
             <li>
-              <a href="#menu">Roti O</a>
-            </li>
-            <li>
-              <a href="#menu">Roll Abon</a>
-            </li>
-            <li>
-              <a href="#menu">Donat Gula</a>
+              <a href="#menu">Roti O Kopi (Rp5.000)</a>
             </li>
             <li>
               <a href="#menu">Bolen Coklat Meses</a>
             </li>
+            <li>
+              <a href="#menu">Roll Abon Gurih</a>
+            </li>
+            <li>
+              <a href="#menu">Roti Pizza Sosis</a>
+            </li>
+            <li>
+              <a href="#menu">Donat Gula &amp; Sobek Wijen</a>
+            </li>
           </ul>
         </div>
+
         <div>
-          <h4>Pesan</h4>
+          <h4>Informasi &amp; Layanan</h4>
           <ul>
             <li>
+              <a href="#dapur">Dapur Kami</a>
+            </li>
+            <li>
+              <a href="#testimoni">Testimoni &amp; Bukti WA</a>
+            </li>
+            <li>
+              <a href="#cara-order">Cara Order &amp; COD</a>
+            </li>
+            <li>
+              <a href="#faq">Pertanyaan Umum (FAQ)</a>
+            </li>
+            <li>
               <a
-                href={`https://wa.me/${BAKERY_INFO.whatsappNumber}`}
+                href={buildWaLink('Halo 77 Bakery, saya mau tanya pesanan acara / snackbox')}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WhatsApp {BAKERY_INFO.whatsappDisplay}
+                Pesanan Acara (100-180+ Pcs)
               </a>
-            </li>
-            <li>
-              <a href="#cara-order">Cara Order</a>
-            </li>
-            <li>
-              <a href="#testimoni">Testimoni</a>
             </li>
           </ul>
         </div>
@@ -64,8 +89,8 @@ export function Footer() {
         src={BAKERY_INFO.stickerFooter}
         alt=""
         aria-hidden="true"
-        width={240}
-        height={240}
+        width={210}
+        height={210}
         loading="lazy"
         decoding="async"
       />
@@ -74,14 +99,14 @@ export function Footer() {
         src={BAKERY_INFO.footerGiant}
         alt=""
         aria-hidden="true"
-        width={340}
-        height={340}
+        width={290}
+        height={290}
         loading="lazy"
         decoding="async"
       />
 
       <div className="copy">
-        77 Bakery, Rambipuji, Kabupaten Jember. Pesan via WhatsApp {BAKERY_INFO.whatsappDisplay}.
+        © 2026 {BAKERY_INFO.name} · {BAKERY_INFO.fullAddress}. Pesan resmi via WhatsApp {BAKERY_INFO.whatsappDisplay}.
       </div>
     </footer>
   );
