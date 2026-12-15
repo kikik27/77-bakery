@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://77-bakery.vercel.app/sitemap.xml

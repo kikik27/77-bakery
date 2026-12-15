@@ -1,0 +1,17 @@
+{
+  "name": "77 Bakery Rambipuji, Jember",
+  "short_name": "77 Bakery",
+  "description": "Roti rumahan fresh tiap pagi dari Kecamatan Rambipuji, Kabupaten Jember. Dipanggang sesuai pesanan, mulai Rp5.000, bisa COD.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF7FB",
+  "theme_color": "#FCD6EC",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/assets/logo-77-bakery.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}
